@@ -1,0 +1,729 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Time Travellers: The Fractured Timeline</title>
+    <style>
+      :root {
+        --bg: #091322;
+        --panel: #12243a;
+        --panel2: #192f49;
+        --ink: #f4f7fb;
+        --muted: #b9c8d9;
+        --gold: #ffc857;
+        --cyan: #67e8f9;
+        --pink: #ff8ab3;
+        --green: #80ed99;
+        --red: #ff7777;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: radial-gradient(
+          circle at 15% 5%,
+          #203b59 0,
+          #091322 38%,
+          #070d18 100%
+        );
+        color: var(--ink);
+        font:
+          16px/1.5 system-ui,
+          -apple-system,
+          Segoe UI,
+          Arial,
+          sans-serif;
+      }
+      header {
+        padding: 28px 18px 20px;
+        text-align: center;
+        background: linear-gradient(135deg, #132b47dd, #111a32dd);
+        border-bottom: 1px solid #ffffff20;
+      }
+      .kicker {
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--cyan);
+        font-size: 0.75rem;
+        font-weight: 800;
+      }
+      h1 {
+        font-size: clamp(2rem, 6vw, 3.6rem);
+        line-height: 1.05;
+        margin: 8px 0;
+        color: var(--gold);
+        text-shadow: 0 4px 24px #ffc85744;
+      }
+      header p {
+        max-width: 760px;
+        margin: 10px auto;
+        color: var(--muted);
+      }
+      .wrap {
+        max-width: 1100px;
+        margin: 22px auto;
+        padding: 0 14px;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+      .stat,
+      .panel,
+      .mission {
+        background: linear-gradient(145deg, #172c45, #102036);
+        border: 1px solid #ffffff1a;
+        border-radius: 16px;
+        box-shadow: 0 10px 25px #0003;
+      }
+      .stat {
+        padding: 12px;
+        text-align: center;
+      }
+      .stat strong {
+        display: block;
+        color: var(--gold);
+        font-size: 1.5rem;
+      }
+      .stat span {
+        font-size: 0.78rem;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+      .progressbox {
+        padding: 14px 16px;
+        margin-bottom: 18px;
+      }
+      .progressline {
+        height: 12px;
+        border-radius: 99px;
+        background: #07101d;
+        overflow: hidden;
+        margin-top: 8px;
+        border: 1px solid #ffffff20;
+      }
+      .progressfill {
+        height: 100%;
+        width: 0;
+        background: linear-gradient(90deg, var(--cyan), var(--gold));
+        transition: width 0.3s;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: 270px 1fr;
+        gap: 16px;
+        align-items: start;
+      }
+      .panel {
+        padding: 17px;
+      }
+      .side h2,
+      .content h2 {
+        margin: 0 0 12px;
+        color: var(--gold);
+        font-size: 1.2rem;
+      }
+      .level {
+        display: block;
+        width: 100%;
+        text-align: left;
+        padding: 13px;
+        margin: 9px 0;
+        border-radius: 12px;
+        background: #0b1a2c;
+        border: 1px solid #ffffff20;
+        color: var(--ink);
+        cursor: pointer;
+      }
+      .level strong {
+        display: block;
+      }
+      .level small {
+        color: var(--muted);
+      }
+      .level.active {
+        border-color: var(--cyan);
+        background: #17354b;
+      }
+      .level.locked {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+      .level.done:after {
+        content: " ✓";
+        color: var(--green);
+        float: right;
+        font-weight: 900;
+      }
+      .content {
+        min-height: 520px;
+      }
+      .hero {
+        padding: 18px;
+        border-radius: 14px;
+        background: linear-gradient(120deg, #163b55, #392b51);
+        margin-bottom: 15px;
+      }
+      .hero .era {
+        color: var(--cyan);
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        font-size: 0.75rem;
+      }
+      .hero h2 {
+        font-size: 1.8rem;
+        margin: 5px 0;
+      }
+      .hero p {
+        color: #e0eaf4;
+        margin: 5px 0;
+      }
+      .mission {
+        padding: 17px;
+        margin: 13px 0;
+        background: #0d1c30;
+      }
+      .mission h3 {
+        margin: 0 0 7px;
+        color: var(--cyan);
+      }
+      .tag {
+        display: inline-block;
+        font-size: 0.72rem;
+        padding: 3px 8px;
+        border-radius: 20px;
+        background: #25435b;
+        color: #d9f8ff;
+        margin-bottom: 8px;
+      }
+      .question {
+        font-size: 1.05rem;
+        font-weight: 750;
+        margin: 8px 0 12px;
+      }
+      .options {
+        display: grid;
+        gap: 8px;
+      }
+      .option {
+        background: #172d45;
+        border: 1px solid #ffffff24;
+        color: var(--ink);
+        padding: 11px 13px;
+        border-radius: 10px;
+        text-align: left;
+        cursor: pointer;
+      }
+      .option:hover {
+        border-color: var(--cyan);
+      }
+      .option:disabled {
+        cursor: default;
+        opacity: 0.85;
+      }
+      .option.correct {
+        border-color: var(--green);
+        background: #143c35;
+      }
+      .option.wrong {
+        border-color: var(--red);
+        background: #482533;
+      }
+      .feedback {
+        margin-top: 10px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        background: #1d344b;
+        color: #e8f4ff;
+      }
+      .feedback.good {
+        border-left: 4px solid var(--green);
+      }
+      .feedback.bad {
+        border-left: 4px solid var(--red);
+      }
+      textarea {
+        width: 100%;
+        min-height: 110px;
+        resize: vertical;
+        background: #071525;
+        color: var(--ink);
+        border: 1px solid #ffffff35;
+        border-radius: 10px;
+        padding: 12px;
+        font: inherit;
+      }
+      button.primary,
+      button.secondary {
+        border: 0;
+        border-radius: 10px;
+        padding: 11px 16px;
+        font-weight: 800;
+        cursor: pointer;
+        margin: 8px 6px 0 0;
+      }
+      .primary {
+        background: var(--gold);
+        color: #1b2431;
+      }
+      .secondary {
+        background: #25435b;
+        color: var(--ink);
+        border: 1px solid #ffffff30 !important;
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+      .mission-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        margin-top: 10px;
+      }
+      .timer {
+        font-weight: 800;
+        color: var(--pink);
+        float: right;
+      }
+      .small {
+        color: var(--muted);
+        font-size: 0.88rem;
+      }
+      .hidden {
+        display: none !important;
+      }
+      .final {
+        padding: 22px;
+        text-align: center;
+        background: linear-gradient(145deg, #183c50, #35284d);
+        border-radius: 16px;
+      }
+      .final h2 {
+        color: var(--gold);
+      }
+      footer {
+        text-align: center;
+        color: #879bb1;
+        font-size: 0.8rem;
+        padding: 25px;
+      }
+      @media (max-width: 760px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        .stats {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .side {
+          order: 2;
+        }
+        .content {
+          order: 1;
+        }
+        .content {
+          min-height: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="kicker">Grade 12 • Interactive English Adventure</div>
+      <h1>⏳ TIME TRAVELLERS</h1>
+      <p>
+        <b>The Fractured Timeline:</b> Real history. Fictional mysteries.
+        Alternative futures.<br />One decision can change everything. Can your
+        team repair time?
+      </p>
+    </header>
+    <div class="wrap">
+      <section class="stats">
+        <div class="stat">
+          <strong id="score">0</strong><span>Total points</span>
+        </div>
+        <div class="stat">
+          <strong id="done">0 / 9</strong><span>Missions completed</span>
+        </div>
+        <div class="stat">
+          <strong id="accuracy">—</strong><span>Quiz accuracy</span>
+        </div>
+        <div class="stat">
+          <strong id="rank">Rookie</strong><span>Time-traveller rank</span>
+        </div>
+      </section>
+      <section class="panel progressbox">
+        <b>Timeline repair progress</b
+        ><span id="progressText" class="small" style="float: right">0%</span>
+        <div class="progressline">
+          <div class="progressfill" id="progressFill"></div>
+        </div>
+        <p class="small" style="margin: 8px 0 0">
+          Your progress and score update as you complete missions. This game
+          saves progress on this device and browser.
+        </p>
+      </section>
+      <div class="layout">
+        <aside class="panel side">
+          <h2>🗺️ Time portal map</h2>
+          <button class="level active" id="nav0" onclick="showLevel(0)">
+            <strong>01 • The Library That Never Burned</strong
+            ><small>Alexandria, 48 BCE • Ancient mystery</small>
+          </button>
+          <button class="level locked" id="nav1" onclick="showLevel(1)">
+            <strong>02 • The Clockmaker's Paradox</strong
+            ><small>London, 1895 • Alternate history</small>
+          </button>
+          <button class="level locked" id="nav2" onclick="showLevel(2)">
+            <strong>03 • The Last Human Choice</strong
+            ><small>New Alexandria, 2089 • Future crisis</small>
+          </button>
+          <hr style="border-color: #ffffff20; margin: 16px 0" />
+          <p class="small">
+            <b>Mission protocol</b><br />Each era contains three missions. Read
+            carefully, discuss your reasoning, and submit your team's decisions.
+            Creative responses are assessed using the on-screen rubric.
+          </p>
+          <button class="secondary" onclick="resetGame()">
+            ↻ Reset for a new team
+          </button>
+        </aside>
+        <main class="panel content" id="game"></main>
+      </div>
+    </div>
+    <footer>
+      Designed for classroom teamwork.
+    </footer>
+    <script>
+      const levels = [
+        {
+          era: "Alexandria, 48 BCE • The ancient world",
+          title: "The Library That Never Burned",
+          icon: "🏛️",
+          intro:
+            "Your time capsule lands near the Great Library of Alexandria. In this fictional timeline, a secret chamber has been discovered beneath the library. Inside is a scroll predicting that the library will disappear unless someone solves its final riddle. History is about to split.",
+          story:
+            "A young scholar named Dalia says the scroll is not a prophecy: it is a warning written by a librarian who noticed a suspicious plan. You have one hour to find the truth.",
+          missions: [
+            {
+              type: "DECODE THE CLUE",
+              q: "The scroll reads: “I grow when shared, but disappear when locked away. I can cross oceans without a ship.” What is the scroll describing?",
+              opts: [
+                "A secret treasure",
+                "Knowledge and ideas",
+                "A royal army",
+                "A stone building",
+              ],
+              a: 1,
+              why: "Knowledge grows when people exchange ideas. The metaphor points to learning, not a physical object.",
+              points: 10,
+            },
+            {
+              type: "READ BETWEEN THE LINES",
+              q: "Dalia says, “The flames are not the only danger. Some people fear what the books might teach.” What is the strongest inference?",
+              opts: [
+                "The library has no fire protection.",
+                "The danger may come from censorship or people who want to control ideas.",
+                "Dalia cannot read the scroll.",
+                "The books are already wet.",
+              ],
+              a: 1,
+              why: "Her words suggest that controlling information can threaten a library just as much as physical destruction.",
+              points: 10,
+            },
+            {
+              type: "CHANGE ONE MOMENT",
+              creative: true,
+              prompt:
+                "You discover that a powerful official plans to remove several books because they challenge his authority. Write a short message (60–90 words) persuading him to protect the library. Use at least one persuasive technique and explain one possible consequence of his decision.",
+              points: 15,
+            },
+          ],
+        },
+        {
+          era: "London, 1895 • The age of invention",
+          title: "The Clockmaker's Paradox",
+          icon: "⚙️",
+          intro:
+            "You arrive in Victorian London, where a brilliant clockmaker has invented a machine that can send messages into the past. In this alternative timeline, the machine has prevented one famous invention from being created. The world is now developing in a very different way.",
+          story:
+            "The clockmaker, Elias Vale, insists that his machine is safe. But his apprentice has vanished, and every clock in the city is running backwards. Your choices may restore history—or create a new paradox.",
+          missions: [
+            {
+              type: "INVESTIGATE THE EVIDENCE",
+              q: "A note says: “I sent a warning yesterday, but it arrived tomorrow.” Which idea best explains this contradiction?",
+              opts: [
+                "A normal timetable",
+                "A time paradox caused by events happening out of order",
+                "A simple spelling mistake",
+                "A weather forecast",
+              ],
+              a: 1,
+              why: "A paradox occurs when cause and effect become tangled or contradictory in a time-travel story.",
+              points: 10,
+            },
+            {
+              type: "CHOOSE THE CONSEQUENCE",
+              q: "You can stop Elias from sending his first message. What is the most responsible first step?",
+              opts: [
+                "Destroy the machine immediately without checking anything.",
+                "Ask who may be affected, examine the evidence, and consider the consequences before acting.",
+                "Send another message to an unknown date.",
+                "Blame the apprentice.",
+              ],
+              a: 1,
+              why: "Responsible decisions require evidence and consideration of consequences, especially when many lives may be affected.",
+              points: 10,
+            },
+            {
+              type: "WRITE THE ALTERNATE HEADLINE",
+              creative: true,
+              prompt:
+                "Imagine that the clockmaker's invention becomes public and changes everyday life. Write a newspaper headline and a 60–90-word report describing two positive or negative effects on society. Include a clear cause-and-effect relationship.",
+              points: 15,
+            },
+          ],
+        },
+        {
+          era: "New Alexandria, 2089 • An alternative future",
+          title: "The Last Human Choice",
+          icon: "🚀",
+          intro:
+            "Your final jump takes you to New Alexandria in 2089. An artificial intelligence system called ORACLE manages transport, education, health services, and even personal decisions. The city is safe and efficient—but people have slowly lost the freedom to choose.",
+          story:
+            "ORACLE has detected a timeline fracture. It offers to repair the world by predicting every human decision. A group of teenagers asks you to help them decide whether safety is worth the loss of freedom.",
+          missions: [
+            {
+              type: "ETHICAL DILEMMA",
+              q: "ORACLE can prevent most accidents by tracking everyone constantly. Which argument raises the strongest ethical concern?",
+              opts: [
+                "The system might use too much electricity.",
+                "Constant tracking may protect people but remove privacy, consent, and personal freedom.",
+                "The system has a futuristic name.",
+                "People may dislike its colour.",
+              ],
+              a: 1,
+              why: "This is a genuine ethical conflict: public safety must be balanced against privacy, consent, and autonomy.",
+              points: 10,
+            },
+            {
+              type: "DESIGN A BETTER FUTURE",
+              q: "Which proposal best balances innovation with human rights?",
+              opts: [
+                "Let ORACLE make every decision without explanation.",
+                "Ban all technology forever.",
+                "Use AI with transparent rules, human oversight, privacy protections, and the right to appeal decisions.",
+                "Allow only wealthy citizens to use AI.",
+              ],
+              a: 2,
+              why: "Responsible technology needs transparency, accountability, human oversight, and protection of rights.",
+              points: 10,
+            },
+            {
+              type: "MESSAGE TO THE FUTURE",
+              creative: true,
+              prompt:
+                "Write a 70–100-word message to students living in 2089. Explain what humans should never surrender to technology. Include one warning, one recommendation, and one hopeful prediction.",
+              points: 15,
+            },
+          ],
+        },
+      ];
+      let state = {
+        score: 0,
+        done: [false, false, false],
+        missionDone: [
+          [false, false, false],
+          [false, false, false],
+          [false, false, false],
+        ],
+        answers: 0,
+        correct: 0,
+        creative: [],
+        level: 0,
+      };
+      function save() {
+        try {
+          localStorage.setItem("timeTravellersGrade12", JSON.stringify(state));
+        } catch (e) {}
+      }
+      function load() {
+        try {
+          let s = JSON.parse(localStorage.getItem("timeTravellersGrade12"));
+          if (s && Array.isArray(s.missionDone) && s.missionDone.length === 3)
+            state = s;
+        } catch (e) {}
+      }
+      function totalDone() {
+        return state.missionDone.flat().filter(Boolean).length;
+      }
+      function update() {
+        document.getElementById("score").textContent = state.score;
+        document.getElementById("done").textContent = totalDone() + " / 9";
+        document.getElementById("accuracy").textContent = state.answers
+          ? Math.round((state.correct / state.answers) * 100) + "%"
+          : "—";
+        document.getElementById("rank").textContent =
+          state.score >= 100
+            ? "Timeline Guardian"
+            : state.score >= 65
+              ? "Chrono Strategist"
+              : state.score >= 30
+                ? "Time Explorer"
+                : "Rookie";
+        let p = Math.round((totalDone() / 9) * 100);
+        document.getElementById("progressText").textContent = p + "%";
+        document.getElementById("progressFill").style.width = p + "%";
+        for (let i = 0; i < 3; i++) {
+          let b = document.getElementById("nav" + i);
+          b.className =
+            "level" +
+            (i === state.level ? " active" : "") +
+            (i > 0 && !state.done[i - 1] ? " locked" : "") +
+            (state.done[i] ? " done" : "");
+          b.disabled = i > 0 && !state.done[i - 1];
+        }
+      }
+      function showLevel(n) {
+        if (n > 0 && !state.done[n - 1]) return;
+        state.level = n;
+        render();
+        update();
+      }
+      function render() {
+        let L = levels[state.level],
+          g = document.getElementById("game");
+        let html = `<div class="hero"><div class="era">${L.era}</div><h2>${L.icon} ${L.title}</h2><p>${L.intro}</p><p><b>Mission briefing:</b> ${L.story}</p></div><h2>Mission log</h2>`;
+        L.missions.forEach((m, i) => {
+          let done = state.missionDone[state.level][i];
+          html += `<section class="mission" id="m${i}"><span class="tag">${m.type}</span>${done ? '<span style="float:right;color:var(--green);font-weight:800">✓ COMPLETED</span>' : ""}<h3>Mission ${i + 1} of 3</h3>`;
+          if (m.creative) {
+            html += `<p class="question">${m.prompt}</p><p class="small">Scoring: 5 points for a clear response, 5 for relevant details and reasoning, and 5 for following the task instructions.</p><textarea id="creative${i}" placeholder="Write your team's response here..." ${done ? "disabled" : ""}>${(state.creative.find((x) => x.level === state.level && x.mission === i) || {}).text || ""}</textarea>`;
+            html += `<div class="mission-actions"><button class="primary" ${done ? "disabled" : ""} onclick="submitCreative(${i})">Submit response</button><span class="small">Up to ${m.points} points</span></div><div id="feedback${i}"></div>`;
+          } else {
+            html += `<p class="question">${m.q}</p><div class="options">`;
+            m.opts.forEach(
+              (o, j) =>
+                (html += `<button class="option" id="opt${i}_${j}" ${done ? "disabled" : ""} onclick="answer(${i},${j})">${String.fromCharCode(65 + j)}. ${o}</button>`),
+            );
+            html += `</div><div id="feedback${i}">${done ? '<div class="feedback good">Mission already completed. ' + m.why + "</div>" : ""}</div>`;
+          }
+          html += "</section>";
+        });
+        if (state.level < 2 && state.done[state.level])
+          html += `<button class="primary" onclick="showLevel(${state.level + 1})">Open next time portal →</button>`;
+        if (state.level === 2 && state.done[2])
+          html += `<div class="final"><h2>🌟 Timeline restored!</h2><p>Your team has completed all nine missions and repaired the fractured timeline.</p><h2>${state.score} points</h2><p>Rank: <b>${document.getElementById("rank").textContent}</b></p><button class="primary" onclick="window.print()">Print team report</button></div>`;
+        g.innerHTML = html;
+      }
+      function finishMission(i, points, feedback, good) {
+        state.missionDone[state.level][i] = true;
+        state.score += points;
+        document.getElementById("feedback" + i).innerHTML =
+          `<div class="feedback ${good ? "good" : "bad"}">${feedback}<br><b>+${points} points</b></div>`;
+        let all = state.missionDone[state.level].every(Boolean);
+        if (all) state.done[state.level] = true;
+        save();
+        update();
+        if (all && state.level < 2) {
+          let msg = document.createElement("p");
+          msg.className = "feedback good";
+          msg.innerHTML =
+            "<b>Era completed!</b> You have stabilised this point in the timeline. The next portal is now unlocked.";
+          document.getElementById("game").appendChild(msg);
+          let b = document.createElement("button");
+          b.className = "primary";
+          b.textContent = "Travel to the next era →";
+          b.onclick = () => showLevel(state.level + 1);
+          document.getElementById("game").appendChild(b);
+        }
+        if (all && state.level === 2) {
+          render();
+          update();
+        }
+      }
+      function answer(i, j) {
+        let m = levels[state.level].missions[i];
+        if (state.missionDone[state.level][i]) return;
+        state.answers++;
+        let good = j === m.a;
+        if (good) state.correct++;
+        m.opts.forEach((_, k) => {
+          let b = document.getElementById(`opt${i}_${k}`);
+          b.disabled = true;
+          if (k === m.a) b.classList.add("correct");
+          else if (k === j) b.classList.add("wrong");
+        });
+        finishMission(
+          i,
+          good ? m.points : 3,
+          (good
+            ? "Correct! "
+            : "Not quite. The best answer is " +
+              String.fromCharCode(65 + m.a) +
+              ". ") + m.why,
+          good,
+        );
+      }
+      function submitCreative(i) {
+        let m = levels[state.level].missions[i],
+          el = document.getElementById("creative" + i),
+          v = el.value.trim();
+        if (v.length < 35) {
+          document.getElementById("feedback" + i).innerHTML =
+            '<div class="feedback bad">Please write a fuller response before submitting (at least 35 characters).</div>';
+          return;
+        }
+        let words = v.split(/\s+/).length;
+        let pts = words >= 55 ? 15 : words >= 35 ? 11 : 8;
+        state.creative.push({
+          level: state.level,
+          mission: i,
+          text: v,
+          points: pts,
+        });
+        finishMission(
+          i,
+          pts,
+          `Response submitted (${words} words). Teacher/team reflection: Did you answer every part of the task? Is your reasoning clear? Could you support your ideas with examples?`,
+          true,
+        );
+        el.disabled = true;
+      }
+      function resetGame() {
+        if (
+          !confirm(
+            "Start a new team? This will erase the saved score and progress on this device.",
+          )
+        )
+          return;
+        localStorage.removeItem("timeTravellersGrade12");
+        state = {
+          score: 0,
+          done: [false, false, false],
+          missionDone: [
+            [false, false, false],
+            [false, false, false],
+            [false, false, false],
+          ],
+          answers: 0,
+          correct: 0,
+          creative: [],
+          level: 0,
+        };
+        render();
+        update();
+      }
+      load();
+      render();
+      update();
+    </script>
+  </body>
+</html>
